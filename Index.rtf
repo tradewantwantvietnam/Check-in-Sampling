@@ -1,0 +1,202 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2708
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="vi">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Check in Sampling 2026</title>\
+    <style>\
+        body \{\
+            font-family: system-ui, -apple-system, sans-serif;\
+            background-color: #fcf8f2;\
+            margin: 0;\
+            padding: 20px;\
+            display: flex;\
+            justify-content: center;\
+            align-items: center;\
+            min-height: 100vh;\
+            box-sizing: border-box;\
+        \}\
+        .card \{\
+            background: #ffffff;\
+            border-radius: 24px;\
+            width: 100%;\
+            max-width: 420px;\
+            padding: 24px;\
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);\
+            text-align: center;\
+        \}\
+        .header \{\
+            display: flex;\
+            align-items: center;\
+            gap: 16px;\
+            margin-bottom: 20px;\
+            background: #f8f9fa;\
+            padding: 16px;\
+            border-radius: 16px;\
+            text-align: left;\
+        \}\
+        .icon-box \{\
+            background: #ffe5d9;\
+            width: 56px;\
+            height: 56px;\
+            border-radius: 16px;\
+            display: flex;\
+            align-items: center;\
+            justify-content: center;\
+            flex-shrink: 0;\
+        \}\
+        .title h2 \{\
+            font-size: 16px;\
+            font-weight: 700;\
+            color: #1a1a1a;\
+            margin: 0 0 4px 0;\
+        \}\
+        .title p \{\
+            font-size: 12px;\
+            color: #666;\
+            margin: 0;\
+        \}\
+        .alert-box \{\
+            background: #fff8f0;\
+            border-left: 4px solid #f05a22;\
+            border-radius: 8px;\
+            padding: 12px 16px;\
+            font-size: 13px;\
+            text-align: left;\
+            color: #333;\
+            margin-bottom: 24px;\
+            line-height: 1.5;\
+        \}\
+        .btn-capture \{\
+            width: 100%;\
+            background: #f05a22;\
+            color: white;\
+            border: none;\
+            border-radius: 16px;\
+            padding: 18px;\
+            font-size: 16px;\
+            font-weight: 700;\
+            cursor: pointer;\
+            text-align: center;\
+            text-decoration: none;\
+            display: inline-block;\
+            box-sizing: border-box;\
+        \}\
+        .btn-capture:hover \{ opacity: 0.9; \}\
+        input[type="file"] \{ display: none; \}\
+        \
+        .loading-overlay \{\
+            position: fixed;\
+            top: 0; left: 0; right: 0; bottom: 0;\
+            background: rgba(0,0,0,0.9);\
+            color: white;\
+            display: none;\
+            flex-direction: column;\
+            justify-content: center;\
+            align-items: center;\
+            z-index: 999;\
+            font-size: 14px;\
+            padding: 20px;\
+            text-align: center;\
+        \}\
+        .spinner \{\
+            width: 40px; height: 40px;\
+            border: 4px solid rgba(255,255,255,0.1);\
+            border-radius: 50%;\
+            border-top-color: #f05a22;\
+            animation: spin 1s ease-in-out infinite;\
+            margin-bottom: 16px;\
+        \}\
+        @keyframes spin \{ to \{ transform: rotate(360deg); \} \}\
+    </style>\
+</head>\
+<body>\
+\
+    <div class="card">\
+        <div class="header">\
+            <div class="icon-box">\
+                <span style="color: #f05a22; font-size: 24px;">\uc0\u55357 \u56568 </span>\
+            </div>\
+            <div class="title">\
+                <h2>Check in Sampling 2026</h2>\
+                <p>Ch\uc0\u7909 p \u7843 nh b\'e1o c\'e1o cu\u7889 i ca l\'e0m vi\u7879 c</p>\
+            </div>\
+        </div>\
+\
+        <div class="alert-box">\
+            B\uc0\u7855 t bu\u7897 c d\'f9ng <strong>Camera ph\u7847 n c\u7913 ng</strong>. Ch\u7909 p \u7843 nh xong h\u7879  th\u7889 ng t\u7921  \u273 \u7897 ng t\u7843 i l\'ean Google Drive v\'e0 chuy\u7875 n h\u432 \u7899 ng sang Google Form.\
+        </div>\
+\
+        <label class="btn-capture" for="cameraInput">\uc0\u55357 \u56567  Ch\u7909 p \u7843 nh Check-in</label>\
+        <input type="file" accept="image/*" capture="environment" id="cameraInput" onchange="uploadVaChuyenHuong(this)">\
+    </div>\
+\
+    <div class="loading-overlay" id="loadingOverlay">\
+        <div class="spinner"></div>\
+        <div>H\uc0\u7871 t s\u7913 c l\u432 u \'fd: H\u7879  th\u7889 ng \u273 ang t\u7843 i \u7843 nh tr\u7921 c ti\u7871 p l\'ean Google Drive...</div>\
+        <div style="margin-top: 8px; font-size: 12px; color: #aaa;">\uc0\u272 ang chuy\u7875 n h\u432 \u7899 ng sang Google Form, vui l\'f2ng \u273 \u7907 i!</div>\
+    </div>\
+\
+    <script>\
+        async function uploadVaChuyenHuong(input) \{\
+            const file = input.files[0];\
+            if (!file) return;\
+\
+            // Hi\uc0\u7875 n th\u7883  m\'e0n h\'ecnh ch\u7901 \
+            document.getElementById('loadingOverlay').style.display = 'flex';\
+\
+            const reader = new FileReader();\
+            reader.readAsDataURL(file);\
+            reader.onload = async function () \{\
+                const base64Data = reader.result.split(',')[1]; \
+\
+                const payload = \{\
+                    data: base64Data,\
+                    mimeType: file.type,\
+                    filename: file.name\
+                \};\
+\
+                // \uc0\u9888 \u65039  D\'c1N LINK WEBHOOK GOOGLE APPS SCRIPT (\u272 U\'d4I /EXEC) C\u7910 A B\u7840 N V\'c0O \u272 \'c2Y\
+                const scriptUrl = "URL_WEB_APP_GOOGLE_APPS_SCRIPT_C\uc0\u7910 A_B\u7840 N";\
+                \
+                try \{\
+                    const response = await fetch(scriptUrl, \{\
+                        method: "POST",\
+                        headers: \{ "Content-Type": "application/x-www-form-urlencoded" \},\
+                        body: new URLSearchParams(payload)\
+                    \});\
+\
+                    const result = await response.json();\
+                    if (result.status === "success") \{\
+                        const linkAnhDrive = result.fileUrl; // Nh\uc0\u7853 n l\u7841 i link \u7843 nh tr\'ean Google Drive\
+\
+                        // Link Google Form c\uc0\u7911 a b\u7841 n \u273 \'e3 \u273 \u432 \u7907 c c\u7845 u h\'ecnh t\u7921  \u273 \u7897 ng \u273 i\u7873 n v\'e0o c\u7897 t AG (c\u7897 t 33 / entry.1519431587)\
+                        const preFilledGoogleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSchaY-0UJIstKxnNRIDgE-bx7VAiDP1DLWn2TItWad7qzOP8A/viewform?usp=pp_url&entry.1519431587=LINK_ANH_TEST";\
+\
+                        // T\uc0\u7921  \u273 \u7897 ng g\'e1n \u273 \u432 \u7901 ng link \u7843 nh th\u7921 c t\u7871  v\'e0o form\
+                        const finalFormUrl = preFilledGoogleFormUrl.replace("LINK_ANH_TEST", encodeURIComponent(linkAnhDrive));\
+\
+                        // Chuy\uc0\u7875 n h\u432 \u7899 ng Sales sang Google Form (c\u7897 t Link \u7843 nh s\u7869  c\'f3 s\u7861 n URL)\
+                        window.location.href = finalFormUrl;\
+\
+                    \} else \{\
+                        alert("L\uc0\u7895 i t\u7843 i \u7843 nh l\'ean Drive: " + result.message);\
+                        document.getElementById('loadingOverlay').style.display = 'none';\
+                    \}\
+                \} catch (err) \{\
+                    console.error("L\uc0\u7895 i k\u7871 t n\u7889 i:", err);\
+                    alert("M\uc0\u7845 t k\u7871 t n\u7889 i t\u7899 i m\'e1y ch\u7911 . V[\\'e\\'] vui l\'f2ng ki\u7875 m tra l\u7841 i m\u7841 ng.");\
+                    document.getElementById('loadingOverlay').style.display = 'none';\
+                \}\
+            \};\
+        \}\
+    </script>\
+</body>\
+</html>}
